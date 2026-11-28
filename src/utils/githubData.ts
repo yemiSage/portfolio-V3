@@ -37,7 +37,7 @@ export const DEFAULT_GITHUB_STATS = {
     {
       name: "portfolio-V3",
       url: "https://github.com/yemiSage/portfolio-V3",
-      demo: "https://yemii.vercel.app",
+      demo: "https://opeyemiadegboye.com",
       description: "Official portfolio website built with modern React",
       language: "JavaScript",
       isShipped: true,
