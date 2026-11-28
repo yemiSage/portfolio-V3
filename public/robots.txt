@@ -30,4 +30,4 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /api/
 
-Sitemap: https://yemii.vercel.app/sitemap.xml
+Sitemap: https://opeyemiadegboye.com/sitemap.xml

@@ -1,5 +1,19 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "yemii.vercel.app" }],
+      "destination": "https://opeyemiadegboye.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.opeyemiadegboye.com" }],
+      "destination": "https://opeyemiadegboye.com/:path*",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/chat.ts": {
       "includeFiles": "src/data/projects/**",

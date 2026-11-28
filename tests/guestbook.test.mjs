@@ -9,8 +9,8 @@ import { createFileStore, createRedisStore, handleGuestbookRequest as handleRequ
 const handleGuestbookRequest = (request, store) => handleRequest(request, store, async () => ({ status: "unconfigured" }));
 
 const input = { name: "Ada", message: "Thanks for sharing your work!", color: "sage" };
-const request = (body = input, origin = "https://yemii.vercel.app") => new Request("https://yemii.vercel.app/api/guestbook", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin, "x-forwarded-for": "192.0.2.1" }, body: JSON.stringify(body) });
-const get = () => new Request("https://yemii.vercel.app/api/guestbook");
+const request = (body = input, origin = "https://opeyemiadegboye.com") => new Request("https://opeyemiadegboye.com/api/guestbook", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin, "x-forwarded-for": "192.0.2.1" }, body: JSON.stringify(body) });
+const get = () => new Request("https://opeyemiadegboye.com/api/guestbook");
 async function withStore(fn) {
   const dir = await mkdtemp(path.join(tmpdir(), "portfolio-guestbook-test-"));
   try { await fn(createFileStore(path.join(dir, "notes.json")), dir); }
@@ -64,7 +64,7 @@ test("storage failures return safe errors and method restrictions remain explici
   const post = await handleGuestbookRequest(request(), store);
   assert.equal(post.status, 503);
   assert.ok(!(await post.text()).includes("secret"));
-  const denied = await handleGuestbookRequest(new Request("https://yemii.vercel.app/api/guestbook", { method: "DELETE" }), store);
+  const denied = await handleGuestbookRequest(new Request("https://opeyemiadegboye.com/api/guestbook", { method: "DELETE" }), store);
   assert.equal(denied.status, 405);
   assert.equal(denied.headers.get("allow"), "GET, POST");
 });
