@@ -234,7 +234,7 @@ export const ROUTES = [
     sections: [
       ...ABOUT_JOURNEY.map(item => ({ heading: `${item.year}: ${item.title}`, body: item.body })),
       { heading: "How I think", body: "Purpose before polish. Design and build belong together. Stay a student and share what you learn." },
-      { heading: "Off the clock", body: "Tech meetups, FIFA, singing, poetry and good conversations. Coffee, semo and results keep me going.", links: [["Leave a note in my guestbook", "/guestbook"]] },
+      { heading: "Off the clock", body: "Tech meetups, FIFA, singing, poetry and good conversations. Coffee, and semo keep me going.", links: [["Leave a note in my guestbook", "/guestbook"]] },
     ],
     schema: { "@context": "https://schema.org", "@graph": [{ "@type": "AboutPage", "@id": `${SITE.origin}/about#page`, url: `${SITE.origin}/about`, name: "About Opeyemi Adegboye", about: { "@id": personId }, isPartOf: { "@id": websiteId } }, breadcrumb("About Yemi", "/about")] },
   },

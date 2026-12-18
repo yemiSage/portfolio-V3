@@ -26,7 +26,7 @@ The common thread is turning complex ideas into experiences people can actually 
 
 Yemi describes being "still an engineer at heart, just solving a different kind of problem," and sums it up with a personal motto: **"No wire, no light. No user, no product."**
 
-On the homepage, Yemi adds: "The curiosity of knowing how it was done, why it was done, and why it's done in a certain way led me to design. Coffee, semo and results keep me going."
+On the homepage, Yemi adds: "The curiosity of knowing how it was done, why it was done, and how it can be done in a certain way led me to design. Coffee, and semo keep me going."
 
 ## The Journey: Different tools. The same curiosity.
 
@@ -73,6 +73,6 @@ Visitors are invited to leave a thought, a kind word, or just their name in Yemi
 - Does Yemi teach or mentor designers?
 - Do you mentor designers? Yes. Yemi has mentored over 100 designers across 15 African countries and still enjoys being a mentor to designers who are just starting out.
 - What is Yemi's motto?
-- What keeps Yemi going? (Coffee, semo and results.)
+- What keeps Yemi going? (Coffee and semo.)
 - Which companies, brands, and industries has Yemi worked with?
 - How can I leave a note in Yemi's guestbook or say hello?
