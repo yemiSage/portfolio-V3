@@ -5,7 +5,7 @@ import path from "node:path";
 const KEY = "portfolio:llm:inbox";
 const MAX_ENTRIES = 500;
 const RETENTION_MS = 90 * 86400000;
-const MIN_KEY_LENGTH = 12;
+const MIN_KEY_LENGTH = 8;
 const recent = entries => entries.filter(entry => Date.parse(entry.createdAt) > Date.now() - RETENTION_MS).slice(0, MAX_ENTRIES);
 
 export function createInboxFileStore(file) {
@@ -97,21 +97,23 @@ export async function isInboxLoginLimited(request, authenticated) {
   return false;
 }
 
-export async function handleInboxRequest(request, { key = process.env.LLM_INBOX_KEY, storeFactory = getInboxStore, loginLimited = isInboxLoginLimited } = {}) {
+export async function handleInboxRequest(request, { key = process.env.LLM_INBOX_KEY, email = process.env.ADMIN_EMAIL || "adegboyeopeyemi065@gmail.com", storeFactory = getInboxStore, loginLimited = isInboxLoginLimited } = {}) {
   const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow, noarchive" };
   const respond = (body, status = 200) => Response.json(body, { status, headers });
   if (request.method !== "GET") return respond({ error: "Method not allowed" }, 405);
-  if (!key || key.length < MIN_KEY_LENGTH) return respond({ error: "Set LLM_INBOX_KEY to an access key of at least 12 characters on the server." }, 503);
+  if (!key || key.length < MIN_KEY_LENGTH) return respond({ error: "Set LLM_INBOX_KEY to an access key of at least 8 characters on the server." }, 503);
   const provided = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
   const digest = value => createHash("sha256").update(value).digest();
-  const authenticated = timingSafeEqual(digest(provided), digest(key));
+  const passwordMatches = timingSafeEqual(digest(provided), digest(key));
+  const emailMatches = timingSafeEqual(digest((request.headers.get("x-admin-email") || "").trim().toLowerCase()), digest(email.trim().toLowerCase()));
+  const authenticated = passwordMatches && emailMatches;
   try {
     if (await loginLimited(request, authenticated)) {
       headers["Retry-After"] = "900";
       return respond({ error: "Too many login attempts. Please wait 15 minutes and try again." }, 429);
     }
   } catch { return respond({ error: "Login is temporarily unavailable. Please try again shortly." }, 503); }
-  if (!authenticated) return respond({ error: "Enter the owner access key to view conversations." }, 401);
+  if (!authenticated) return respond({ error: "Email or password is incorrect." }, 401);
   try {
     const store = storeFactory();
     if (!store) return respond({ error: "Configure Redis storage in Vercel to save and view conversations." }, 503);

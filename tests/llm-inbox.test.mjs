@@ -6,7 +6,7 @@ import path from "node:path";
 import { createInboxFileStore, handleInboxRequest, recordConversation, isInboxLoginLimited } from "../src/utils/llmInbox.mjs";
 
 const key = "test-owner-key-abcdefghijklmnopqrstuvwxyz";
-const request = token => new Request("https://example.com/api/llm-inbox", { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+const request = token => new Request("https://example.com/api/llm-inbox", { headers: token ? { Authorization: `Bearer ${token}`, "X-Admin-Email": "adegboyeopeyemi065@gmail.com" } : {} });
 
 test("inbox rejects unauthorized reads before touching storage and never caches responses", async () => {
   let accessed = false;
@@ -66,3 +66,8 @@ test("surname-length password is supported and repeated failed logins are blocke
   assert.equal(locked.status, 429);
   assert.equal(locked.headers.get("Retry-After"), "900");
 });
+
+ test("correct password with a wrong email is rejected", async () => {
+  const response = await handleInboxRequest(new Request("https://example.com/api/llm-inbox", { headers: { Authorization: `Bearer ${key}`, "X-Admin-Email": "wrong@example.com" } }), { key, loginLimited: async () => false, storeFactory: () => { throw new Error("Must not access storage"); } });
+  assert.equal(response.status, 401);
+ });

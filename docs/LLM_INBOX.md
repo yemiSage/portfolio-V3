@@ -1,10 +1,10 @@
 # yemiLLM private inbox
 
-Visit `/me/LLM` on the portfolio domain and enter the owner access key. The inbox shows the latest 500 exchanges from the last 90 days, with questions, answers, page paths, timestamps, and response source. Search locally or use Refresh for new exchanges. Reloading or Lock inbox removes the access key from the page's memory.
+Visit `/admin` on the portfolio domain and sign in with the owner email and password. The inbox shows the latest 500 exchanges from the last 90 days, with questions, answers, page paths, timestamps, and response source. Search locally or use Refresh for new exchanges. Reloading or Lock inbox removes the access key from the page's memory.
 
 ## Production setup
 
-In Vercel project environment settings, set `LLM_INBOX_KEY` to a password or random value of at least 12 characters. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and keep it in your password manager. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (or the existing `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Existing guestbook Redis credentials can be reused; inbox data has its own key. Redeploy after setting environment variables.
+In Vercel project environment settings, set `ADMIN_EMAIL` to the owner email and set `LLM_INBOX_KEY` to a password or random value of at least 8 characters. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and keep it in your password manager. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (or the existing `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Existing guestbook Redis credentials can be reused; inbox data has its own key. Redeploy after setting environment variables.
 
 Until both authentication and durable storage are configured, production collection is disabled and the inbox explains the missing setup. Past questions cannot be recovered. Local development uses `.data/llm-inbox.json` when an access key is configured in `.env.local`; restart `npm run dev` after editing environment variables.
 

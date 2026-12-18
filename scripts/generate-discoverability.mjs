@@ -47,7 +47,7 @@ async function generateDistFiles() {
   }
 
   await writeFile(path.join(distDirectory, "404.html"), renderNotFoundHtml(template), "utf8");
-  const inboxDirectory = path.join(distDirectory, "me", "LLM");
+  const inboxDirectory = path.join(distDirectory, "admin");
   await mkdir(inboxDirectory, { recursive: true });
   const inboxHtml = template
     .replace(/<title>.*?<\/title>/s, "<title>yemiLLM · Private inbox</title>")

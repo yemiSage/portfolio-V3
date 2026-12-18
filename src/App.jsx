@@ -688,7 +688,7 @@ function App() {
     navigateTo(url);
   };
 
-  if (path === "/me/LLM") {
+  if (path === "/admin") {
     return <Suspense fallback={<p role="status">Loading inbox…</p>}><LlmInboxPage /></Suspense>;
   }
 

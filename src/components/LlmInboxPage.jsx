@@ -3,6 +3,7 @@ import "../llm-inbox.css";
 
 export default function LlmInboxPage() {
   const accessKey = useRef("");
+  const email = useRef("");
   const [entries, setEntries] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -16,7 +17,7 @@ export default function LlmInboxPage() {
     setError("");
     try {
       const response = await fetch("/api/llm-inbox", {
-        headers: { Authorization: `Bearer ${accessKey.current}` }, cache: "no-store",
+        headers: { Authorization: `Bearer ${accessKey.current}`, "X-Admin-Email": email.current }, cache: "no-store",
       });
       const result = await response.json();
       if (!response.ok) {
@@ -31,6 +32,7 @@ export default function LlmInboxPage() {
 
   function lock() {
     accessKey.current = "";
+    email.current = "";
     setEntries(null);
     setSearch("");
     setError("");
@@ -48,10 +50,12 @@ export default function LlmInboxPage() {
     </header>
     {error && <p className="llm-error" role="alert">{error}</p>}
     {entries === null ? <form className="llm-login" onSubmit={refresh}>
-      <label htmlFor="llm-key">Owner access key</label>
+      <label htmlFor="admin-email">Email</label>
+      <input id="admin-email" type="email" autoComplete="username" required onChange={event => { email.current = event.target.value; }} />
+      <label htmlFor="llm-key">Password</label>
       <input id="llm-key" type="password" autoComplete="current-password" required onChange={event => { accessKey.current = event.target.value; }} />
       <button type="submit" disabled={busy}>{busy ? "Opening…" : "Open inbox"}</button>
-      <small>The key stays in memory for this visit. Reloading locks the inbox.</small>
+      <small>Your login stays in memory for this visit. Reloading locks the inbox.</small>
     </form> : <>
       <section className="llm-toolbar" aria-label="Filter conversations">
         <div><strong>{entries.length} saved exchanges</strong><p>Latest 500 · Last 90 days{updatedAt && ` · Updated ${updatedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`}</p></div>

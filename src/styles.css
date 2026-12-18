@@ -1767,6 +1767,10 @@ a.contribution-item {
   gap: 48px;
 }
 
+.case-study-flow-copy-spaced > div {
+  padding-top: 40px;
+}
+
 .case-study-flow-copy h3 {
   color: var(--ink);
   font-family: "Inter", sans-serif;
@@ -2665,7 +2669,7 @@ a.contribution-item {
 
 .case-study-meta-grid strong {
   color: #666481;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 22.5px;
   letter-spacing: 0;
   font-weight: 500;
@@ -2674,7 +2678,7 @@ a.contribution-item {
 .case-study-meta-grid a {
   width: fit-content;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 22.5px;
   letter-spacing: 0;
   font-weight: 500;
@@ -2958,7 +2962,7 @@ a.contribution-item {
 
   .case-study-meta-grid strong,
   .case-study-meta-grid a {
-    font-size: var(--mobile-lede-size);
+    font-size: 14px;
     line-height: 1.5;
   }
 
@@ -5537,8 +5541,8 @@ body.iab-open .yemmy-notion-callout-wrapper {
   display: flex;
   flex-shrink: 0;
   justify-content: center;
-  height: 46px; /* 36px tab + 4px padding and 1px border on each side. */
-  padding: 4px 8px;
+  height: 34px;
+  padding: 2px 8px;
   border: 1px solid #dfe2e6;
   border-radius: 999px;
   font-family: inherit;
@@ -5555,10 +5559,12 @@ body.iab-open .yemmy-notion-callout-wrapper {
 .desktop-chat-launcher .yemmy-notion-tag {
  color: var(--subtle-ink);
  font-family: "Inter", sans-serif;
- font-size: 14px;
+ font-size: 12px;
  font-weight: 600;
  letter-spacing: normal;
+ line-height: 20px;
 }
+.desktop-chat-launcher .yemmy-notion-sparkle { font-size: 18px; }
 .work-tabs-bar.is-stuck .desktop-chat-launcher {
  background: transparent;
  border-color: transparent;
@@ -5672,13 +5678,13 @@ body::after {
   .iab-open { margin-left: auto; }
 }
 
-/* Desktop "Ask yemiLLM" pill: animated gradient stroke with a soft glow. */
+/* Swap the chat stroke for gradient text with the navbar's bottom line. */
 @property --ask-beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes ask-beam-spin { to { --ask-beam-angle: 360deg; } }
 @media (width >= 1200px) {
  .portfolio .desktop-chat-launcher { position: relative; isolation: isolate; }
- .portfolio .desktop-chat-launcher::before,
- .portfolio .desktop-chat-launcher::after {
+ .portfolio .work-tabs-bar:not(.is-stuck) .desktop-chat-launcher::before,
+ .portfolio .work-tabs-bar:not(.is-stuck) .desktop-chat-launcher::after {
   content: "";
   position: absolute;
   inset: -1px;
@@ -5692,8 +5698,20 @@ body::after {
   animation: ask-beam-spin 4s linear infinite;
   pointer-events: none;
  }
- .portfolio .desktop-chat-launcher::after { padding: 3px; filter: blur(8px); opacity: 0.55; }
+ .portfolio .work-tabs-bar:not(.is-stuck) .desktop-chat-launcher::after {
+  padding: 3px;
+  filter: blur(8px);
+  opacity: 0.55;
+ }
+ .portfolio .work-tabs-bar.is-stuck .desktop-chat-launcher .yemmy-notion-tag {
+  background: linear-gradient(110deg, #6366f1, #0891b2, #9333ea, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+ }
 }
 @media (prefers-reduced-motion: reduce) {
- .portfolio .desktop-chat-launcher::before, .portfolio .desktop-chat-launcher::after { animation: none; }
+ .portfolio .work-tabs-bar:not(.is-stuck) .desktop-chat-launcher::before,
+ .portfolio .work-tabs-bar:not(.is-stuck) .desktop-chat-launcher::after { animation: none; }
 }

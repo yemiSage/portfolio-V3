@@ -31,7 +31,7 @@ function setCanonical(href) {
 }
 
 export function applyRouteMetadata(pathname) {
-  if (pathname === "/me/LLM") {
+  if (pathname === "/admin") {
     document.title = "yemiLLM · Private inbox";
     setMeta("robots", "noindex, nofollow, noarchive");
     setMeta("description", "Private owner inbox for yemiLLM conversations.");
