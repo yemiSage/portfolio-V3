@@ -14,9 +14,9 @@ after(async () => browser?.close());
 
 async function openPage(route, viewport = { width: 375, height: 900 }) {
   const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
-  await page.addInitScript(() => localStorage.setItem("yemi:homepage-intro-seen:v1", "1"));
   await page.goto(new URL(route, baseURL).href, { waitUntil: "domcontentloaded" });
   await page.locator("#root .portfolio, #root .case-study-page").waitFor();
+  await page.locator(".preloader").waitFor({ state: "detached" });
   return page;
 }
 

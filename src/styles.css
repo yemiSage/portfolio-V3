@@ -431,7 +431,7 @@ h1 {
   display: grid;
   place-items: center;
   color: var(--ink);
-  background: #ffffff;
+  background: var(--paper);
   overscroll-behavior: contain;
 }
 
@@ -5590,8 +5590,9 @@ body.iab-open .yemmy-notion-callout-wrapper {
  .portfolio > .portfolio-grid > .content-column { width: calc(100% - var(--rail-width)); max-width: calc(100% - var(--rail-width)); flex-basis: calc(100% - var(--rail-width)); }
 }
 
-/* Reference palette: anushriya.com/work/hadrius. Color and texture only. */
-body::after {
+/* Reference palette: anushriya.com/work/hadrius. Color and texture only. The preloader sits above the page grain, so it carries its own. */
+body::after,
+.preloader::after {
  content: "";
  position: fixed;
  inset: 0;

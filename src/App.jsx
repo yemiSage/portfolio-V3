@@ -14,7 +14,6 @@ import { applyRouteMetadata } from "./utils/seo";
 import AskYemiChat from "./components/AskYemiChat";
 import GithubStats from "./components/GithubStats";
 import FullScreenPreloader from "./components/FullScreenPreloader";
-import { shouldShowHomeIntro, markHomeIntroSeen } from "./utils/homeIntro.mjs";
 
 const pageImports = {
   "/projects/limestone": () => import("./components/LimestoneCaseStudy"),
@@ -398,16 +397,9 @@ function CaseStudyCard({ project }) {
 function App() {
   const [path, setPath] = useState(() => window.location.pathname.replace(/\/+$/, ""));
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [showHomeIntro, setShowHomeIntro] = useState(() => {
-    try { return shouldShowHomeIntro(window.location.pathname, window.localStorage); }
-    catch { return shouldShowHomeIntro(window.location.pathname); }
-  });
+  // Plays on every homepage load, but not when navigating back home within the site.
+  const [showHomeIntro, setShowHomeIntro] = useState(path === "");
   const dismissHomeIntro = useCallback(() => setShowHomeIntro(false), []);
-  useEffect(() => {
-    if (!showHomeIntro) return;
-    try { markHomeIntroSeen(window.localStorage); }
-    catch { markHomeIntroSeen(); }
-  }, [showHomeIntro]);
 
   const isLimestoneCaseStudy = path === "/projects/limestone";
   const isTasaAfricaCaseStudy = path === "/projects/tasafrica";
@@ -767,7 +759,9 @@ function App() {
 
   return (
     <>
-      {showHomeIntro && <FullScreenPreloader onComplete={dismissHomeIntro} />}
+      <AnimatePresence>
+        {showHomeIntro && <FullScreenPreloader key="home-intro" onComplete={dismissHomeIntro} />}
+      </AnimatePresence>
       <HoverCursor />
 
       <main
