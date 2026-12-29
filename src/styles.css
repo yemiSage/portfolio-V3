@@ -624,6 +624,7 @@ body.is-preloading #yemmy-notion-callout-wrapper,
 }
 
 .resume-pages {
+  grid-template-columns: minmax(0, 1fr);
   width: min(100%, 980px);
   margin: 0 auto;
   padding: 0 0 48px;

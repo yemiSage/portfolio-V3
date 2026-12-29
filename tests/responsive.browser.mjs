@@ -67,6 +67,24 @@ for (const route of ["/", "/about"]) {
   });
 }
 
+test("Direct resume visits render both pages and offer the same public PDF", async () => {
+  const page = await openPage("/resume");
+  try {
+    await page.locator('.resume-pages canvas[width]:nth-child(2)').waitFor();
+    assert.equal(new URL(page.url()).pathname, "/resume");
+    assert.equal(await page.locator(".resume-pages canvas").count(), 2);
+    const href = await page.getByRole("link", { name: "Open PDF" }).getAttribute("href");
+    assert.equal(href, "/resume/opeyemi-adegboye-resume.pdf");
+    assert.equal(await page.locator(".resume-actions a[download]").getAttribute("href"), href);
+    const response = await page.request.get(new URL(href, baseURL).href);
+    assert.equal(response.status(), 200);
+    assert.match(response.headers()["content-type"], /^application\/pdf\b/);
+    assert.equal((await response.body()).subarray(0, 5).toString(), "%PDF-");
+  } finally {
+    await page.close();
+  }
+});
+
 test("Resume preview controls fit narrow phones", async () => {
   const page = await openPage("/about", { width: 280, height: 700 });
   try {

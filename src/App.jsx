@@ -9,7 +9,7 @@ import {
   CloseCircle,
 } from "iconsax-reactjs";
 
-import ResumeContent, { ResponsiveResumeLink, openResumeInApp } from "./components/ResumePage";
+import ResumeContent, { ResponsiveResumeLink } from "./components/ResumePage";
 import { applyRouteMetadata } from "./utils/seo";
 import AskYemiChat from "./components/AskYemiChat";
 import GithubStats from "./components/GithubStats";
@@ -599,15 +599,6 @@ function App() {
     return () => window.removeEventListener("popstate", syncPanelWithHistory);
   }, []);
 
-  // Visiting /resume directly shows the home page with the resume in the in-app browser.
-  useEffect(() => {
-    if (window.location.pathname.replace(/\/+$/, "") !== "/resume") return;
-    window.history.replaceState({}, "", "/");
-    setPath("/");
-    setActivePanel("home");
-    window.setTimeout(openResumeInApp, 150);
-  }, []);
-
   useEffect(() => {
     const handleOpenYemiLlm = () => setIsChatOpen(true);
     window.addEventListener("open-yemi-llm", handleOpenYemiLlm);
@@ -637,10 +628,8 @@ function App() {
         anchor.setAttribute("rel", "noopener noreferrer");
       } else {
         const cleanHref = href.split("#")[0];
-        if (cleanHref === "/resume") {
-          event.preventDefault();
-          openResumeInApp();
-        } else if (
+        if (
+          cleanHref === "/resume" ||
           cleanHref === "/projects/tasafrica" ||
           cleanHref === "/projects/limestone" ||
           cleanHref === "/projects/stayafrika" ||
@@ -659,11 +648,6 @@ function App() {
     return () => document.removeEventListener("click", handleGlobalLinkClick, { capture: true });
   }, [navigateTo]);
 
-  // The global link handler opens the resume in the in-app browser; just stop the navigation here.
-  const showResume = (event) => {
-    event.preventDefault();
-  };
-
   const showHome = (event) => {
     event?.preventDefault();
     navigateTo("/");
@@ -672,14 +656,6 @@ function App() {
 
   const homeAnchorHref = (anchor) => (activePanel === "resume" ? `/${anchor}` : anchor);
 
-  const handleChatNavigate = (url) => {
-    if (url.split("#")[0] === "/resume") {
-      openResumeInApp();
-      return;
-    }
-    navigateTo(url);
-  };
-
   if (path === "/admin") {
     return <Suspense fallback={<p role="status">Loading inbox…</p>}><LlmInboxPage /></Suspense>;
   }
@@ -687,7 +663,7 @@ function App() {
   if (isPersonalPage) {
     return <Suspense fallback={null}>
       {path === "/about" ? <AboutPage onOpenAiChat={() => setIsChatOpen(true)} /> : <GuestbookPage onOpenAiChat={() => setIsChatOpen(true)} />}
-      <AskYemiChat isOpen={isChatOpen} onOpen={() => setIsChatOpen(true)} onClose={() => setIsChatOpen(false)} onNavigate={handleChatNavigate} mobileMenuOpen={false} isSiteLoading={isTransitioning} />
+      <AskYemiChat isOpen={isChatOpen} onOpen={() => setIsChatOpen(true)} onClose={() => setIsChatOpen(false)} onNavigate={navigateTo} mobileMenuOpen={false} isSiteLoading={isTransitioning} />
     </Suspense>;
   }
 
@@ -701,7 +677,7 @@ function App() {
           isOpen={isChatOpen}
           onOpen={() => setIsChatOpen(true)}
           onClose={() => setIsChatOpen(false)}
-          onNavigate={handleChatNavigate}
+          onNavigate={navigateTo}
           mobileMenuOpen={mobileMenuOpen}
           isSiteLoading={isSiteLoading}
         />
@@ -717,7 +693,7 @@ function App() {
           isOpen={isChatOpen}
           onOpen={() => setIsChatOpen(true)}
           onClose={() => setIsChatOpen(false)}
-          onNavigate={handleChatNavigate}
+          onNavigate={navigateTo}
           mobileMenuOpen={mobileMenuOpen}
           isSiteLoading={isSiteLoading}
         />
@@ -906,7 +882,7 @@ function App() {
                         <a href={homeAnchorHref("#work")}>Projects</a>
                         <a href="/about">About</a>
                         <a href="/guestbook">Guestbook</a>
-                        <ResponsiveResumeLink onDesktopClick={showResume} isActive={activePanel === "resume"} />
+                        <ResponsiveResumeLink isActive={activePanel === "resume"} />
                       </div>
                       <div>
                         <a href="https://github.com/yemiSage" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -974,7 +950,7 @@ function App() {
         isOpen={isChatOpen}
         onOpen={() => setIsChatOpen(true)}
         onClose={() => setIsChatOpen(false)}
-        onNavigate={handleChatNavigate}
+        onNavigate={navigateTo}
         mobileMenuOpen={mobileMenuOpen}
         isSiteLoading={isSiteLoading}
       />

@@ -1,19 +1,14 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ArrowLeft2 } from "iconsax-reactjs";
 
-export const resumeViewUrl =
-  "https://drive.google.com/file/d/1EQeSjevkPsXHZVUMtA8nd28qx604djE_/preview";
-
-export const openResumeInApp = () =>
-  window.dispatchEvent(new CustomEvent("open-in-app-browser", { detail: resumeViewUrl }));
-
-const resumeDownloadUrl =
+const resumePdfUrl =
   "/resume/opeyemi-adegboye-resume.pdf";
 
 function ResumePages() {
   const canvasRefs = useRef([]);
   const [pageCount, setPageCount] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let isCurrent = true;
@@ -26,18 +21,18 @@ function ResumePages() {
           import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
         ]);
         GlobalWorkerOptions.workerSrc = workerModule.default;
-        loadingTask = getDocument({ url: "/resume/opeyemi-adegboye-resume.pdf" });
+        loadingTask = getDocument({ url: resumePdfUrl });
         const pdf = await loadingTask.promise;
         if (!isCurrent) return;
 
-        setPageCount(pdf.numPages);
-        await new Promise((resolve) => requestAnimationFrame(resolve));
+        // Mount the canvases before PDF.js starts painting.
+        flushSync(() => setPageCount(pdf.numPages));
 
         for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
           const page = await pdf.getPage(pageNumber);
           const viewport = page.getViewport({ scale: 1.8 });
           const canvas = canvasRefs.current[pageNumber - 1];
-          if (!canvas || !isCurrent) continue;
+          if (!isCurrent) return;
 
           const context = canvas.getContext("2d", { alpha: false });
           canvas.width = viewport.width;
@@ -45,9 +40,10 @@ function ResumePages() {
           await page.render({ canvas, canvasContext: context, viewport }).promise;
         }
       } catch (error) {
-        console.error("Unable to render resume", error);
-      } finally {
-        if (isCurrent) setIsLoading(false);
+        if (isCurrent) {
+          console.error("Unable to render resume", error);
+          setFailed(true);
+        }
       }
     };
 
@@ -58,7 +54,11 @@ function ResumePages() {
     };
   }, []);
 
-  if (isLoading && pageCount === 0) {
+  if (failed) {
+    return <p className="resume-loading" role="alert">Preview unavailable. Choose Open PDF or Download above.</p>;
+  }
+
+  if (pageCount === 0) {
     return <p className="resume-loading">Loading resume…</p>;
   }
 
@@ -78,7 +78,6 @@ function ResumePages() {
 // One Resume link for every screen size and page: always opens the in-site resume page.
 export function ResponsiveResumeLink({
   className = "",
-  onDesktopClick,
   onMobileClick,
   isActive = false,
 }) {
@@ -89,7 +88,6 @@ export function ResponsiveResumeLink({
       className={linkClassName || undefined}
       href="/resume"
       onClick={(event) => {
-        onDesktopClick?.(event);
         onMobileClick?.(event);
       }}
     >
@@ -108,12 +106,12 @@ export default function ResumeContent({ onBack }) {
         </a>
         <div className="resume-actions">
           <a
-            href={resumeDownloadUrl}
+            href={resumePdfUrl}
             download="Opeyemi-Adegboye-Resume.pdf"
           >
             Download
           </a>
-          <a href={resumeViewUrl}>View in Drive</a>
+          <a href={resumePdfUrl} target="_blank" rel="noopener noreferrer">Open PDF</a>
         </div>
       </header>
       <div className="resume-frame-shell">
