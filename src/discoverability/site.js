@@ -1,7 +1,7 @@
 import { ABOUT_JOURNEY } from "../data/about.js";
 
 export const SITE = {
-  origin: "https://yemii.vercel.app",
+  origin: "https://opeyemiadegboye.com",
   name: "Opeyemi Adegboye Portfolio",
   language: "en",
   locale: "en_NG",
@@ -65,7 +65,7 @@ export const ROUTES = [
     indexable: true,
     title: "Adegboye Opeyemi | Digital Designer, Product & AI",
     description:
-      "Portfolio of Opeyemi Adegboye, a Digital Designer for Product and AI creating product experiences, design systems and production interfaces across SaaS, marketplaces and emerging technology.",
+      "Portfolio of Adegboye Opeyemi (Opeyemi Adegboye), a Lagos-based Digital Designer for Product and AI creating product experiences, design systems and production interfaces across SaaS, marketplaces and emerging technology.",
     type: "profile",
     heading: "Opeyemi Adegboye — Digital Designer, Product & AI",
     summary:
@@ -92,7 +92,10 @@ export const ROUTES = [
           "@type": "Person",
           "@id": personId,
           name: "Opeyemi Adegboye",
-          alternateName: ["Yemi Adegboye", "yemiSage"],
+          alternateName: ["Adegboye Opeyemi", "Opeyemi Adegboye Azeez", "Yemi Adegboye", "Yemi", "yemiSage"],
+          givenName: "Opeyemi",
+          familyName: "Adegboye",
+          address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
           jobTitle: "Digital Designer, Product & AI",
           description:
             "Digital Designer working across product design, design systems, prototyping and frontend interfaces.",
@@ -115,6 +118,7 @@ export const ROUTES = [
           "@id": websiteId,
           url: `${SITE.origin}/`,
           name: SITE.name,
+          alternateName: ["Opeyemi Adegboye", "Adegboye Opeyemi"],
           description:
             "The official product and digital design portfolio of Opeyemi Adegboye.",
           inLanguage: SITE.language,

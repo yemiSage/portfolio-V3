@@ -4,19 +4,19 @@
 
 ## Canonical site
 
-- [Portfolio home](https://yemii.vercel.app/): Profile, capabilities, selected work and contact links.
-- [About Yemi](https://yemii.vercel.app/about): Engineering background, design journey, community and interests.
-- [Guestbook](https://yemii.vercel.app/guestbook): Visitor notes, reviewed before publication.
+- [Portfolio home](https://opeyemiadegboye.com/): Profile, capabilities, selected work and contact links.
+- [About Yemi](https://opeyemiadegboye.com/about): Engineering background, design journey, community and interests.
+- [Guestbook](https://opeyemiadegboye.com/guestbook): Visitor notes, reviewed before publication.
 
 ## Public case studies
 
-- [TASAfrica](https://yemii.vercel.app/projects/tasafrica): Mobile-first sports talent discovery and role-aware product design.
-- [Limestone](https://yemii.vercel.app/projects/limestone): Community management, offline visitor access, onboarding and safety workflows.
-- [StayAfrika](https://yemii.vercel.app/projects/stayafrika): Travel marketplace flows, white-label storefronts, property payments and host messaging.
+- [TASAfrica](https://opeyemiadegboye.com/projects/tasafrica): Mobile-first sports talent discovery and role-aware product design.
+- [Limestone](https://opeyemiadegboye.com/projects/limestone): Community management, offline visitor access, onboarding and safety workflows.
+- [StayAfrika](https://opeyemiadegboye.com/projects/stayafrika): Travel marketplace flows, white-label storefronts, property payments and host messaging.
 
 ## Public resources
 
-- [Resume PDF](https://yemii.vercel.app/resume/opeyemi-adegboye-resume.pdf)
+- [Resume PDF](https://opeyemiadegboye.com/resume/opeyemi-adegboye-resume.pdf)
 - [GitHub](https://github.com/yemiSage)
 - [LinkedIn](https://www.linkedin.com/in/opeyemiadegboyeazeez/)
 

@@ -49,8 +49,8 @@ test("missing credentials skip delivery and permanent failures do not retry or l
 });
 
 test("notifications run only after successful storage; email failure preserves the published note", async () => {
-  const request = () => new Request("https://yemii.vercel.app/api/guestbook", {
-    method: "POST", headers: { origin: "https://yemii.vercel.app", "content-type": "application/json" },
+  const request = () => new Request("https://opeyemiadegboye.com/api/guestbook", {
+    method: "POST", headers: { origin: "https://opeyemiadegboye.com", "content-type": "application/json" },
     body: JSON.stringify({ name: "Ada", message: "Hello!", color: "sage" }),
   });
   let saved = false, notifications = 0;

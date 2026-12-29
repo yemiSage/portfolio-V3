@@ -315,7 +315,11 @@ function isValidBody(body: ChatRequestBody): boolean {
 // Sites allowed to call the chat. Vercel preview/branch URLs are added automatically;
 // extra origins can be listed in a comma-separated ALLOWED_ORIGINS env var.
 function allowedOrigins(): Set<string> {
-  const origins = new Set(["https://yemii.vercel.app"]);
+  const origins = new Set([
+    "https://opeyemiadegboye.com",
+    "https://www.opeyemiadegboye.com",
+    "https://yemii.vercel.app",
+  ]);
   for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]) {
     if (host) origins.add(`https://${host}`);
   }
