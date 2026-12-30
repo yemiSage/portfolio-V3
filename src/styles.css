@@ -633,7 +633,7 @@ body.is-preloading #yemmy-notion-callout-wrapper,
   background: #ffffff;
 }
 
-.resume-pages canvas {
+.resume-pages img {
   width: 100%;
   height: auto;
   display: block;

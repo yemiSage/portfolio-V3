@@ -1,74 +1,27 @@
-import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { useState } from "react";
+import pages from "../generated/resume/pages.js";
 import { ArrowLeft2 } from "iconsax-reactjs";
 
-const resumePdfUrl =
-  "/resume/opeyemi-adegboye-resume.pdf";
+const resumePdfUrl = "/resume/opeyemi-adegboye-resume.pdf";
 
 function ResumePages() {
-  const canvasRefs = useRef([]);
-  const [pageCount, setPageCount] = useState(0);
   const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let isCurrent = true;
-    let loadingTask;
-
-    const renderResume = async () => {
-      try {
-        const [{ getDocument, GlobalWorkerOptions }, workerModule] = await Promise.all([
-          import("pdfjs-dist"),
-          import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
-        ]);
-        GlobalWorkerOptions.workerSrc = workerModule.default;
-        loadingTask = getDocument({ url: resumePdfUrl });
-        const pdf = await loadingTask.promise;
-        if (!isCurrent) return;
-
-        // Mount the canvases before PDF.js starts painting.
-        flushSync(() => setPageCount(pdf.numPages));
-
-        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-          const page = await pdf.getPage(pageNumber);
-          const viewport = page.getViewport({ scale: 1.8 });
-          const canvas = canvasRefs.current[pageNumber - 1];
-          if (!isCurrent) return;
-
-          const context = canvas.getContext("2d", { alpha: false });
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          await page.render({ canvas, canvasContext: context, viewport }).promise;
-        }
-      } catch (error) {
-        if (isCurrent) {
-          console.error("Unable to render resume", error);
-          setFailed(true);
-        }
-      }
-    };
-
-    renderResume();
-    return () => {
-      isCurrent = false;
-      loadingTask?.destroy();
-    };
-  }, []);
 
   if (failed) {
     return <p className="resume-loading" role="alert">Preview unavailable. Choose Open PDF or Download above.</p>;
   }
 
-  if (pageCount === 0) {
-    return <p className="resume-loading">Loading resume…</p>;
-  }
-
   return (
     <div className="resume-pages" aria-label="Resume document">
-      {Array.from({ length: pageCount }, (_, index) => (
-        <canvas
-          key={index}
-          ref={(node) => { canvasRefs.current[index] = node; }}
-          aria-label={`Resume page ${index + 1}`}
+      {pages.map(({ src, width, height }, index) => (
+        <img
+          key={src}
+          src={src}
+          width={width}
+          height={height}
+          alt={`Resume page ${index + 1}`}
+          fetchPriority={index === 0 ? "high" : "auto"}
+          onError={() => setFailed(true)}
         />
       ))}
     </div>

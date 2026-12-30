@@ -70,9 +70,16 @@ for (const route of ["/", "/about"]) {
 test("Direct resume visits render both pages and offer the same public PDF", async () => {
   const page = await openPage("/resume");
   try {
-    await page.locator('.resume-pages canvas[width]:nth-child(2)').waitFor();
+    const pages = page.locator(".resume-pages img");
+    await pages.nth(1).waitFor();
+    await pages.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    assert.equal(await pages.count(), 2);
     assert.equal(new URL(page.url()).pathname, "/resume");
-    assert.equal(await page.locator(".resume-pages canvas").count(), 2);
+    const previewRequests = await page.evaluate(() =>
+      performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname)
+    );
+    assert.ok(!previewRequests.some(path => path.endsWith(".pdf") || path.includes("pdf.worker")));
+
     const href = await page.getByRole("link", { name: "Open PDF" }).getAttribute("href");
     assert.equal(href, "/resume/opeyemi-adegboye-resume.pdf");
     assert.equal(await page.locator(".resume-actions a[download]").getAttribute("href"), href);
