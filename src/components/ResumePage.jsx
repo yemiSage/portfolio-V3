@@ -13,16 +13,31 @@ function ResumePages() {
 
   return (
     <div className="resume-pages" aria-label="Resume document">
-      {pages.map(({ src, width, height }, index) => (
-        <img
-          key={src}
-          src={src}
-          width={width}
-          height={height}
-          alt={`Resume page ${index + 1}`}
-          fetchPriority={index === 0 ? "high" : "auto"}
-          onError={() => setFailed(true)}
-        />
+      {pages.map(({ src, width, height, links }, index) => (
+        <div className="resume-page" key={src}>
+          <img
+            src={src}
+            width={width}
+            height={height}
+            alt={`Resume page ${index + 1}`}
+            fetchPriority={index === 0 ? "high" : "auto"}
+            onError={() => setFailed(true)}
+          />
+          {links.map(({ href, left, centerY, width, height }) => (
+            <a
+              key={`${href}-${left}-${centerY}`}
+              href={href}
+              data-in-app
+              aria-label={href.replace(/^(https?:\/\/|mailto:|tel:)/, "").replace(/\/$/, "")}
+              style={{
+                left: `${left * 100}%`,
+                top: `${centerY * 100}%`,
+                width: `${width * 100}%`,
+                height: `${height * 100}%`,
+              }}
+            />
+          ))}
+        </div>
       ))}
     </div>
   );

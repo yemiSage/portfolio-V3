@@ -633,6 +633,22 @@ body.is-preloading #yemmy-notion-callout-wrapper,
   background: #ffffff;
 }
 
+.resume-page {
+  position: relative;
+}
+
+.resume-page a {
+  position: absolute;
+  min-height: 24px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.resume-page a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .resume-pages img {
   width: 100%;
   height: auto;

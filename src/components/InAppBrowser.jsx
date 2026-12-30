@@ -80,7 +80,8 @@ export default function InAppBrowser() {
       } catch {
         return;
       }
-      if (!/^https?:$/.test(url.protocol) || url.origin === window.location.origin) return;
+      if (!/^https?:$/.test(url.protocol)) return;
+      if (url.origin === window.location.origin && !anchor.hasAttribute("data-in-app")) return;
       event.preventDefault();
       setLoading(true);
       setTarget(url);

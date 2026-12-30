@@ -92,6 +92,40 @@ test("Direct resume visits render both pages and offer the same public PDF", asy
   }
 });
 
+test("Resume links open in the site browser on both pages", async () => {
+  const page = await openPage("/resume");
+  try {
+    const links = page.locator(".resume-page a");
+    assert.equal(await links.count(), 12);
+    assert.equal(await page.locator('.resume-page a[href^="mailto:"]').count(), 2);
+    assert.equal(await page.locator('.resume-page a[href^="tel:"]').count(), 1);
+    // Simulate the same-origin portfolio link on production without loading third-party sites.
+    await links.first().evaluate(link => { link.href = location.origin + "/"; });
+    await page.route("**/*", route => route.request().isNavigationRequest()
+      ? route.fulfill({ contentType: "text/html", body: "Preview" })
+      : route.continue());
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const link of await page.locator('.resume-page a[href^="http"]').all()) {
+        const href = await link.getAttribute("href");
+        await link.click();
+        const sheet = page.locator(".iab-sheet");
+        await sheet.waitFor();
+        assert.equal(await sheet.locator(".iab-open").getAttribute("href"), href);
+        if (href.startsWith("https://wa.me/")) {
+          assert.match(href, /^https:\/\/wa\.me\/\d+$/);
+          await sheet.locator(".iab-fallback").waitFor();
+        } else {
+          assert.equal(await sheet.locator("iframe").getAttribute("src"), href);
+        }
+        await sheet.getByRole("button", { name: "Close", exact: true }).click();
+        await sheet.waitFor({ state: "detached" });
+      }
+    }
+    assert.equal(new URL(page.url()).pathname, "/resume");
+  } finally { await page.close(); }
+});
+
 test("Resume preview controls fit narrow phones", async () => {
   const page = await openPage("/about", { width: 280, height: 700 });
   try {
