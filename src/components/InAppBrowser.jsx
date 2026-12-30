@@ -5,6 +5,8 @@ const FRAME_BLOCKED = [
   "github.com",
   "instagram.com",
   "linkedin.com",
+  "linktr.ee",
+  "tsesltd.com.ng",
   "google.com",
   "whatsapp.com",
   "wa.me",

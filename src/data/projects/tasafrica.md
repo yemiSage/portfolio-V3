@@ -8,7 +8,7 @@ TASAfrica is a professional sports social network designed and engineered to sol
 - **Industry**: Sports, Talent Acquisition, Social Networking
 - **Services Provided**: User Research, Mobile and Web UI Design, Custom Design System Architecture, Wireframing, and Prototyping.
 - **Client**: TASAfrica Sports
-- **Live Site**: app.tasafrica.com
+- **Company profile**: https://www.linkedin.com/company/tasafrica/
 
 ---
 

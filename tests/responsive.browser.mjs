@@ -97,6 +97,16 @@ test("Resume links open in the site browser on both pages", async () => {
   try {
     const links = page.locator(".resume-page a");
     assert.equal(await links.count(), 12);
+    const destinations = await links.evaluateAll(anchors => anchors.map(anchor => anchor.href));
+    for (const url of [
+      "https://www.linkedin.com/company/tasafrica/",
+      "https://www.linkedin.com/company/lights-on-heights/",
+      "https://linktr.ee/stemaschoolbypha",
+      "https://www.producthubafrica.org/",
+      "https://tsesltd.com.ng/",
+    ]) {
+      assert.ok(destinations.includes(url), `Missing résumé link: ${url}`);
+    }
     assert.equal(await page.locator('.resume-page a[href^="mailto:"]').count(), 2);
     assert.equal(await page.locator('.resume-page a[href^="tel:"]').count(), 1);
     // Simulate the same-origin portfolio link on production without loading third-party sites.
@@ -112,9 +122,11 @@ test("Resume links open in the site browser on both pages", async () => {
         const sheet = page.locator(".iab-sheet");
         await sheet.waitFor();
         assert.equal(await sheet.locator(".iab-open").getAttribute("href"), href);
-        if (href.startsWith("https://wa.me/")) {
-          assert.match(href, /^https:\/\/wa\.me\/\d+$/);
+        const host = new URL(href).hostname;
+        if (["wa.me", "tsesltd.com.ng", "www.linkedin.com", "linktr.ee"].includes(host)) {
+          if (host === "wa.me") assert.match(href, /^https:\/\/wa\.me\/\d+$/);
           await sheet.locator(".iab-fallback").waitFor();
+          assert.equal(await sheet.locator(".iab-fallback a").getAttribute("href"), href);
         } else {
           assert.equal(await sheet.locator("iframe").getAttribute("src"), href);
         }
